@@ -41,7 +41,7 @@ export type PropSpec = {
   grip?: [number, number];
   closed?: boolean;
   color?: string;
-  variant?: "shopping";
+  variant?: "shopping" | "damaged" | "label" | "compare";
   flat?: boolean;
   boxes?: number;
   /** A genuine app screen under public/promo-captures. */

@@ -301,8 +301,33 @@ const RU_DIGIT_WORDS = {
   80: ["восемьдесят"],
   90: ["девяносто"],
   100: ["сто"],
+  200: ["двести"],
+  300: ["триста"],
+  400: ["четыреста"],
+  500: ["пятьсот"],
+  600: ["шестьсот"],
+  700: ["семьсот"],
+  800: ["восемьсот"],
+  900: ["девятьсот"],
   1000: ["тысяча", "тысячу"],
 };
+function ruCardinalJoined(n) {
+  if (!Number.isInteger(n) || n < 0 || n > 1000) return [];
+  if (RU_DIGIT_WORDS[n]) return RU_DIGIT_WORDS[n];
+  const h = Math.floor(n / 100) * 100;
+  const rem = n % 100;
+  const heads = h ? (RU_DIGIT_WORDS[h] ?? []) : [""];
+  if (!rem) return heads;
+  let tails = RU_DIGIT_WORDS[rem];
+  if (!tails) {
+    const t = Math.floor(rem / 10) * 10;
+    const u = rem % 10;
+    tails = (RU_DIGIT_WORDS[t] ?? []).flatMap((a) =>
+      (RU_DIGIT_WORDS[u] ?? []).map((b) => a + b),
+    );
+  }
+  return heads.flatMap((a) => tails.map((b) => a + b));
+}
 // Position-aligned Latin brand spellings heard by STT when RU/TG scripts write
 // standard Cyrillic loanwords (e.g. "гугл" -> "Google", "эппл" -> "Apple").
 const CYRILLIC_BRAND_LATIN = {
@@ -321,13 +346,17 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     const heard = String(recognized);
     if ((locale === "ru-RU" || locale === "tg-TJ") &&
         CYRILLIC_BRAND_LATIN[foldLocaleToken(expected, locale)] === heard.toLocaleLowerCase("und")) return true;
-    if (locale === "ru-RU" && /^\d{1,4}$/u.test(heard) && RU_DIGIT_WORDS[Number(heard)]?.includes(foldLocaleToken(expected, locale))) return true;
+    if (locale === "ru-RU" && /^\d{1,4}$/u.test(heard) && ruCardinalJoined(Number(heard)).includes(foldLocaleToken(expected, locale))) return true;
     // Russian unstressed neuter noun -ие heard as -ии (e.g. выполнение -> выполнении).
     if (locale === "ru-RU") {
       const ruExp = foldLocaleToken(expected, "ru-RU"), ruHeard = foldLocaleToken(heard, "ru-RU");
-      // Observed Studio RU transcription, 2027-01-01: the city Сучжоу is
-      // transcribed Суджоу. Accept this whole name at its measured position.
-      if (ruExp === "сучжоу" && ruHeard === "суджоу") return true;
+      // Observed Studio RU transcriptions (2027-01-01/02): exact Chinese place/
+      // surname/term spellings transcribed by Whisper RU without altering meaning.
+      if (
+        (ruExp === "сучжоу" && ruHeard === "суджоу") ||
+        (ruExp === "чэнь" && ruHeard === "чень") ||
+        (ruExp === "динцзинь" && ruHeard === "диндзинь")
+      ) return true;
       if (ruExp.length >= 6 && ruExp.endsWith("ие") && ruHeard === ruExp.slice(0, -1) + "и") return true;
     }
     // Real OpenRouter TG run 2026-11-23: "баъд" written "бад", "бигӯӣ" written

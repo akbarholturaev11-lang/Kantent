@@ -201,8 +201,203 @@ function Poster({ practice = false }: { practice?: boolean }) {
   );
 }
 
+function WarehouseRoom({ f }: { f: number }) {
+  const rainDrops = Array.from({ length: 18 }, (_, i) => {
+    const x = -65 + ((i * 59 + f * 3) % 390);
+    const y = 310 + ((i * 113 + f * 17) % 520);
+    return { x, y, len: 28 + (i % 3) * 12 };
+  });
+  return (
+    <>
+      <defs>
+        <linearGradient id="wh-wall" x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0" stopColor="#2c3a44" />
+          <stop offset="0.55" stopColor="#202b34" />
+          <stop offset="1" stopColor="#141c23" />
+        </linearGradient>
+        <linearGradient id="wh-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#465057" />
+          <stop offset="0.4" stopColor="#353d43" />
+          <stop offset="1" stopColor="#242b30" />
+        </linearGradient>
+        <linearGradient id="wh-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#374c5b" />
+          <stop offset="0.65" stopColor="#4c6472" />
+          <stop offset="1" stopColor="#657b86" />
+        </linearGradient>
+        <linearGradient id="wh-cone" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0" stopColor="#ffdfa3" stopOpacity=".36" />
+          <stop offset="0.55" stopColor="#ffd791" stopOpacity=".12" />
+          <stop offset="1" stopColor="#ffd791" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="wh-bench" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7c664e" />
+          <stop offset="0.65" stopColor="#5e4d3b" />
+          <stop offset="1" stopColor="#3e3328" />
+        </linearGradient>
+        <clipPath id="wh-win-clip">
+          <rect x="-88" y="299" width="412" height="548" rx="12" />
+        </clipPath>
+      </defs>
+      {/* Cold concrete warehouse shell */}
+      <rect x="-1200" y="-1200" width="3500" height="4000" fill="url(#wh-wall)" />
+      {/* Subtle concrete wall panel seams */}
+      {[-120, 360, 740, 1120].map((x) => (
+        <path key={x} d={`M${x} -400V1320`} stroke="#172028" strokeWidth="4" opacity=".55" />
+      ))}
+      <rect x="-1200" y="1320" width="3500" height="1600" fill="url(#wh-floor)" />
+      <path d="M-1200 1314H2300" stroke="#1b232a" strokeWidth="18" />
+      {/* Perspective concrete floor expansion joints */}
+      {Array.from({ length: 12 }, (_, i) => (
+        <path
+          key={i}
+          d={`M${i * 170 - 440} 1320L${(i - 6) * 340 + 540} 2750`}
+          stroke="#222a30"
+          strokeWidth="3"
+          opacity=".48"
+        />
+      ))}
+      {/* Rainy Suzhou industrial window on left */}
+      <rect x="-105" y="282" width="446" height="582" rx="18" fill="#1e272e" />
+      <g clipPath="url(#wh-win-clip)">
+        <rect x="-88" y="299" width="412" height="548" fill="url(#wh-sky)" />
+        {/* Misty overcast Suzhou skyline silhouettes */}
+        <path
+          d="M-88 610H-20V535H52V620H118V495H204V580H268V520H324V850H-88Z"
+          fill="#2d3f4c"
+          opacity=".75"
+        />
+        {[14, 146, 224, 286].map((wx, i) => (
+          <rect
+            key={wx}
+            x={wx}
+            y={560 + (i % 2) * 34}
+            width="16"
+            height="24"
+            fill="#f2d694"
+            opacity=".38"
+          />
+        ))}
+        {/* Deterministic animated rain streaks */}
+        {rainDrops.map((d, i) => (
+          <line
+            key={i}
+            x1={d.x}
+            y1={d.y}
+            x2={d.x - d.len * 0.28}
+            y2={d.y + d.len}
+            stroke="#c7dde8"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            opacity=".42"
+          />
+        ))}
+      </g>
+      {/* Steel window mullions */}
+      <path
+        d="M50 299V847M188 299V847M-88 480H324M-88 665H324"
+        stroke="#222d36"
+        strokeWidth="12"
+      />
+      <rect
+        x="-88"
+        y="299"
+        width="412"
+        height="548"
+        rx="10"
+        fill="none"
+        stroke="#1b232a"
+        strokeWidth="14"
+      />
+      {/* Rolled steel warehouse gate in center-back */}
+      <g transform="translate(370 545)">
+        <rect width="340" height="770" fill="#2a353e" stroke="#182026" strokeWidth="10" />
+        {Array.from({ length: 16 }, (_, r) => (
+          <line
+            key={r}
+            x1="8"
+            y1={28 + r * 46}
+            x2="332"
+            y2={28 + r * 46}
+            stroke="#1e272e"
+            strokeWidth="5"
+          />
+        ))}
+        <rect x="48" y="42" width="244" height="72" rx="6" fill="#1d262d" stroke="#536875" strokeWidth="3" />
+        <text
+          x="170"
+          y="89"
+          textAnchor="middle"
+          fill="#d6cbb4"
+          fontFamily={FONT}
+          fontWeight="700"
+          fontSize="27"
+          letterSpacing="2"
+        >
+          СКЛАД №4
+        </text>
+      </g>
+      {/* Heavy industrial steel pallet rack on right with stacked boxes */}
+      <g transform="translate(744 468)">
+        <rect x="0" y="0" width="14" height="852" fill="#3a4a55" />
+        <rect x="316" y="0" width="14" height="852" fill="#3a4a55" />
+        {[178, 424, 670].map((ry, tier) => (
+          <g key={ry}>
+            <rect x="0" y={ry} width="330" height="16" fill="#9c5637" />
+            <rect x="0" y={ry + 16} width="330" height="7" fill="#1b232a" opacity=".6" />
+            {/* Stacked corrugated cardboard crates on rack */}
+            <g transform={`translate(22 ${ry - 116})`}>
+              <rect width="128" height="116" rx="4" fill="#96744f" stroke="#3c2d20" strokeWidth="4" />
+              <path d="M0 32H128M52 0V32" stroke="#54402d" strokeWidth="4" />
+              <rect x="78" y="54" width="36" height="26" fill="#e5d9be" opacity=".75" />
+            </g>
+            <g transform={`translate(164 ${ry - (tier === 1 ? 132 : 108)})`}>
+              <rect
+                width="140"
+                height={tier === 1 ? 132 : 108}
+                rx="4"
+                fill={tier === 0 ? "#856544" : "#a37e56"}
+                stroke="#3c2d20"
+                strokeWidth="4"
+              />
+              <path d="M0 30H140" stroke="#54402d" strokeWidth="4" />
+              {/* Damp dark corner stain on lower boxes */}
+              {tier >= 1 && (
+                <path
+                  d="M0 78Q44 70 68 108H0Z"
+                  fill="#403125"
+                  opacity=".45"
+                />
+              )}
+            </g>
+          </g>
+        ))}
+      </g>
+      {/* Hanging industrial cage lamp with warm tungsten spotlight cone */}
+      <g transform="translate(540 0)">
+        <path d="M0 -300V256" stroke="#182026" strokeWidth="7" />
+        <path d="M-86 312L-32 248H32L86 312Z" fill="#2d3b43" stroke="#182026" strokeWidth="5" />
+        <ellipse cy="312" rx="84" ry="12" fill="#f5d48a" />
+        <path d="M-76 316L76 316L480 1320L-480 1320Z" fill="url(#wh-cone)" />
+      </g>
+      {/* Subtle floating warehouse dust motes inside the tungsten light */}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={310 + ((i * 97) % 460) + Math.sin(f * 0.012 + i) * 9}
+          cy={470 + ((i * 173) % 580) - (f % 260) * 0.03}
+          r={1.6 + (i % 2)}
+          fill="#ffe4ad"
+          opacity=".3"
+        />
+      ))}
+    </>
+  );
+}
+
 /** Reusable rooms in the existing stage, with a common floor and contact plane. */
 export function BookRoom({ place, f }: { place: string; f: number }) {
+  if (place === "warehouse") return <WarehouseRoom f={f} />;
   const library = place === "library",
     shop = place === "bookshop",
     practice = place === "practice";
@@ -357,7 +552,13 @@ export function BookRoom({ place, f }: { place: string; f: number }) {
     </>
   );
 }
-export function BookTable({ top = 1242 }: { top?: number }) {
+export function BookTable({
+  top = 1242,
+  warehouse = false,
+}: {
+  top?: number;
+  warehouse?: boolean;
+}) {
   return (
     <g transform={`translate(0 ${top - 1242})`}>
       <ellipse
@@ -365,32 +566,38 @@ export function BookTable({ top = 1242 }: { top?: number }) {
         cy="1460"
         rx="490"
         ry="49"
-        fill="#293b38"
-        opacity=".2"
+        fill={warehouse ? "#0d1317" : "#293b38"}
+        opacity={warehouse ? ".38" : ".2"}
       />
       <path
         d="M100 1266L107 1510H142L151 1266M925 1266L940 1510H975L974 1266"
-        fill="#594e40"
+        fill={warehouse ? "#2c343b" : "#594e40"}
       />
-      <path d="M95 1240H978V1334H95Z" fill="#8c7757" />
+      <path
+        d="M95 1240H978V1334H95Z"
+        fill={warehouse ? "#473c31" : "#8c7757"}
+      />
       <path
         d="M80 1217L953 1192L1001 1243L107 1272Z"
-        fill="url(#film-wood)"
-        stroke="#6e5b44"
+        fill={warehouse ? "url(#wh-bench)" : "url(#film-wood)"}
+        stroke={warehouse ? "#312820" : "#6e5b44"}
         strokeWidth="5"
         strokeLinejoin="round"
       />
-      <path d="M110 1270L999 1242V1263L110 1291Z" fill="#8b6c4a" />
-      <path d="M110 1291L999 1263V1276L110 1304Z" fill="#3a2f24" opacity=".24" />
+      <path
+        d="M110 1270L999 1242V1263L110 1291Z"
+        fill={warehouse ? "#4d3f31" : "#8b6c4a"}
+      />
+      <path d="M110 1291L999 1263V1276L110 1304Z" fill="#231c15" opacity=".32" />
       <path
         d="M84 1218L951 1193"
-        stroke="#f7e3be"
+        stroke={warehouse ? "#c9b392" : "#f7e3be"}
         strokeWidth="3.5"
-        opacity=".45"
+        opacity={warehouse ? ".3" : ".45"}
       />
       <path
         d="M112 1240L963 1215M251 1225L269 1266M702 1200L729 1253"
-        stroke="#ead0a2"
+        stroke={warehouse ? "#877259" : "#ead0a2"}
         strokeWidth="2"
         opacity=".34"
       />

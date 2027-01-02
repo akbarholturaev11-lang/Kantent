@@ -162,16 +162,42 @@
     },
     "cup": {
       "kind": "cup"
+    },
+    "box": {
+      "kind": "crate",
+      "text": "БРАК"
+    },
+    "label": {
+      "kind": "crate",
+      "variant": "label",
+      "text": "ЗАВОД №4",
+      "sub": "¥14 000"
+    },
+    "deal": {
+      "kind": "contract",
+      "text": "定金"
+    },
+    "diff": {
+      "kind": "contract",
+      "variant": "compare"
+    },
+    "pass": {
+      "kind": "pass",
+      "text": "СКЛАД"
+    },
+    "brand": {
+      "kind": "card",
+      "text": "HSK AI · SHOP"
     }
   },
   "episodes": [
     {
       "id": "expert-serial-001",
       "part": "1",
-      "title": "Зачем мне вторая?",
-      "description": "Один палец, две тетради. До выставки семь дней, а наш первый покупатель уже ушёл.",
+      "title": "Один иероглиф — минус 42 000",
+      "description": "Два слова звучат одинаково — «динцзинь». Из-за одного иероглифа в договоре мы потеряли 42 000 юаней на складе в Сучжоу.",
       "staging": {
-        "location": "exhibition",
+        "location": "warehouse",
         "cast": [
           "akbar",
           "farid",
@@ -179,405 +205,641 @@
           "seller"
         ],
         "props": {
+          "box": {
+            "kind": "crate",
+            "text": "БРАК",
+            "scale": 0.95
+          },
+          "label": {
+            "kind": "crate",
+            "variant": "label",
+            "text": "ЗАВОД №4",
+            "sub": "¥14 000",
+            "scale": 1.05
+          },
+          "deal": {
+            "kind": "contract",
+            "text": "定金",
+            "scale": 0.95
+          },
+          "diff": {
+            "kind": "contract",
+            "variant": "compare",
+            "scale": 0.95
+          },
           "one": {
             "kind": "notebook",
             "closed": true,
-            "color": "#5b7f80",
-            "scale": 1.05
+            "color": "#bd644a",
+            "scale": 0.95
           },
-          "two": {
-            "kind": "notebook",
-            "closed": true,
-            "color": "#bd7652",
-            "scale": 1.05
-          },
-          "chair": {
-            "kind": "chair",
-            "scale": 2.55
-          },
-          "bag": {
-            "kind": "bag",
-            "variant": "shopping",
-            "scale": 0.65
-          },
-          "check": {
-            "kind": "card",
-            "flat": true,
-            "boxes": 3,
-            "scale": 1.1
-          },
-          "goal": {
-            "kind": "card",
-            "flat": true,
-            "text": "7 дней · 90 с",
-            "scale": 1.1
+          "pass": {
+            "kind": "pass",
+            "text": "СКЛАД",
+            "scale": 0.7
           },
           "phone": {
             "kind": "phone",
-            "back": true,
-            "scale": 0.8
+            "text": "¥180",
+            "lines": [
+              "АРЕНДА",
+              "ДО ПЯТНИЦЫ",
+              "МЕНЯЮ ЗАМКИ"
+            ],
+            "scale": 0.92
           },
-          "pen": {
-            "kind": "pencil",
-            "scale": 0.55,
-            "grip": [
-              39,
-              -87
-            ]
+          "brand": {
+            "kind": "card",
+            "text": "HSK AI · SHOP",
+            "scale": 0.95
           }
         },
         "shots": [
           {
             "idea": "story",
-            "cue": "Я попросил одну.",
-            "occurrence": 1,
-            "angle": "pair",
-            "does": {
-              "akbar": "give",
-              "farid": "ask"
-            },
-            "props": {
-              "one": "table:left",
-              "two": "akbar"
-            },
-            "scene": {
-              "location": "exhibition",
-              "cast": [
-                "akbar",
-                "farid"
-              ],
-              "marks": {
-                "akbar": 430,
-                "farid": 754
-              },
-              "spots": {
-                "left": 448,
-                "mid": 642,
-                "right": 800
-              }
-            },
-            "voice": "farid",
-            "contact": {
-              "two": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Он поднял один",
-            "occurrence": 1,
-            "angle": "hand:farid",
-            "does": {
-              "akbar": "listen",
-              "farid": "one"
-            },
-            "props": {
-              "two": "akbar"
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Я положил две",
-            "occurrence": 1,
-            "angle": "pair",
-            "does": {
-              "akbar": "serve",
-              "farid": "one"
-            },
-            "props": {
-              "two": "table:mid"
-            },
-            "contact": {
-              "two": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "И ещё придержал",
-            "occurrence": 1,
-            "angle": "prop:two",
-            "does": {
-              "akbar": "reach",
-              "farid": "wait"
-            },
-            "props": {},
-            "contact": {
-              "two": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Парень убрал руку.",
-            "occurrence": 1,
-            "angle": "hand:farid",
-            "does": {
-              "akbar": "listen",
-              "farid": "withdraw"
-            },
-            "props": {}
-          },
-          {
-            "idea": "story",
-            "cue": "Я убрал вторую",
-            "occurrence": 1,
-            "angle": "pair",
-            "does": {
-              "akbar": "take",
-              "farid": "withdraw"
-            },
-            "props": {
-              "two": "akbar"
-            },
-            "contact": {
-              "two": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Первую он тоже",
+            "cue": "Сорок две тысячи",
             "occurrence": 1,
             "angle": "wide",
-            "does": {
-              "akbar": "freeze",
-              "farid": "leave"
-            },
-            "props": {
-              "two": "akbar"
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "В Сучжоу мы",
-            "occurrence": 1,
-            "angle": "wide",
-            "does": {
-              "akbar": "wait",
-              "xiaoyu": "listen"
-            },
-            "props": {
-              "one": "table:left",
-              "two": "table:mid",
-              "pen": "table:right",
-              "chair": "floor:xiaoyu"
-            },
-            "scene": {
-              "location": "exhibition",
-              "cast": [
-                "akbar",
-                "xiaoyu"
-              ],
-              "marks": {
-                "akbar": 430,
-                "xiaoyu": 746
-              },
-              "spots": {
-                "left": 448,
-                "mid": 642,
-                "right": 800
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Сяоюй села на",
-            "occurrence": 1,
-            "angle": "pair",
-            "does": {
-              "akbar": "listen",
-              "xiaoyu": "sit"
-            },
-            "props": {
-              "chair": "floor:xiaoyu"
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Акбар, что он",
-            "occurrence": 1,
-            "angle": "close:xiaoyu",
-            "does": {
-              "akbar": "think",
-              "xiaoyu": "ask"
-            },
-            "props": {},
-            "voice": "xiaoyu"
-          },
-          {
-            "idea": "story",
-            "cue": "Одну. Я же",
-            "occurrence": 1,
-            "angle": "close:akbar",
-            "does": {
-              "akbar": "say",
-              "xiaoyu": "listen"
-            },
-            "props": {},
-            "voice": "akbar"
-          },
-          {
-            "idea": "story",
-            "cue": "А одну чего?",
-            "occurrence": 1,
-            "angle": "close:xiaoyu",
             "does": {
               "akbar": "stuck",
-              "xiaoyu": "ask"
-            },
-            "props": {},
-            "voice": "xiaoyu"
-          },
-          {
-            "idea": "story",
-            "cue": "Я потянулся за",
-            "occurrence": 1,
-            "angle": "prop:pen",
-            "does": {
-              "akbar": "reach",
-              "xiaoyu": "listen"
+              "seller": "wait"
             },
             "props": {
-              "pen": "akbar"
+              "box": "table:mid",
+              "one": "table:left"
             },
-            "contact": {
-              "pen": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "И вспомнил свой",
-            "occurrence": 1,
-            "angle": "close:akbar",
-            "does": {
-              "akbar": "think",
-              "xiaoyu": "listen"
-            },
-            "props": {},
-            "contact": {
-              "pen": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "В библиотеке я",
-            "occurrence": 1,
-            "angle": "wide",
-            "does": {
-              "akbar": "read"
-            },
-            "props": {
-              "book": "table:mid"
-            },
+            "voice": "akbar",
             "scene": {
-              "location": "library",
-              "cast": [
-                "akbar"
-              ],
-              "marks": {
-                "akbar": 480
-              },
-              "spots": {
-                "left": 448,
-                "mid": 642,
-                "right": 800
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "В магазине открыл",
-            "occurrence": 1,
-            "angle": "pair",
-            "does": {
-              "akbar": "stuck",
-              "seller": "listen"
-            },
-            "props": {
-              "bag": "offscreen:right"
-            },
-            "scene": {
-              "location": "bookshop",
+              "location": "warehouse",
               "cast": [
                 "akbar",
                 "seller"
               ],
               "marks": {
-                "akbar": 430,
-                "seller": 760
+                "akbar": 390,
+                "seller": 730
               },
               "spots": {
-                "left": 448,
-                "mid": 642,
-                "right": 800
+                "left": 360,
+                "mid": 560,
+                "right": 770
               }
             }
           },
           {
             "idea": "story",
-            "cue": "Продавец ждал",
+            "cue": "Все деньги, которые",
             "occurrence": 1,
-            "angle": "close:seller",
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "think",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "копили два года",
+            "angle": "pair",
             "does": {
               "akbar": "stuck",
               "seller": "wait"
             },
-            "props": {}
-          },
-          {
-            "idea": "story",
-            "cue": "За мной кто-то",
-            "occurrence": 1,
-            "angle": "prop:bag",
-            "does": {
-              "akbar": "freeze",
-              "seller": "listen"
-            },
             "props": {
-              "bag": "table:right"
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Я вышел с",
-            "occurrence": 1,
-            "angle": "wide",
-            "does": {
-              "akbar": "leave",
-              "seller": "wait"
+              "box": "table:mid",
+              "one": "table:left"
             },
-            "props": {
-              "bag": "table:right"
-            }
+            "voice": "akbar",
+            "occurrence": 1
           },
           {
             "idea": "story",
-            "cue": "Потом я добавил",
+            "cue": "и часть заняли",
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "akbar": "think"
+              "akbar": "stuck",
+              "seller": "listen"
             },
             "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Я вскрываю первую",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "give",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "akbar"
+            },
+            "voice": "akbar",
+            "contact": {
+              "one": {
+                "actor": "akbar",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "и у меня",
+            "occurrence": 1,
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "freeze",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "akbar"
+            },
+            "voice": "akbar",
+            "contact": {
+              "one": {
+                "actor": "akbar",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Половина партии",
+            "occurrence": 1,
+            "angle": "prop:box",
+            "does": {
+              "akbar": "show",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Размытая печать",
+            "occurrence": 1,
+            "angle": "hand:akbar",
+            "does": {
+              "akbar": "no",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "А ты чего",
+            "occurrence": 1,
+            "angle": "close:seller",
+            "does": {
+              "akbar": "freeze",
+              "seller": "say"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "seller"
+          },
+          {
+            "idea": "story",
+            "cue": "Товар ты принял",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "stuck",
+              "seller": "shrug"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "seller"
+          },
+          {
+            "idea": "story",
+            "cue": "Денег назад",
+            "occurrence": 1,
+            "angle": "close:seller",
+            "does": {
+              "akbar": "stuck",
+              "seller": "no"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "seller"
+          },
+          {
+            "idea": "story",
+            "cue": "Подожди, Чэнь",
+            "occurrence": 1,
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "demand",
+              "seller": "listen"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "если брак",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "ask",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "А ты договор",
+            "occurrence": 1,
+            "angle": "close:seller",
+            "does": {
+              "akbar": "stuck",
+              "seller": "ask"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "seller"
+          },
+          {
+            "idea": "story",
+            "cue": "Или только на",
+            "angle": "pair",
+            "does": {
+              "akbar": "freeze",
+              "seller": "shrug"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:left"
+            },
+            "voice": "seller",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "Он швыряет на",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "freeze",
+              "seller": "give"
+            },
+            "props": {
+              "box": "table:left",
+              "one": "none",
+              "deal": "seller"
+            },
+            "voice": "akbar",
+            "contact": {
+              "deal": {
+                "actor": "seller",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "и тычет пальцем",
+            "occurrence": 1,
+            "angle": "hand:seller",
+            "does": {
+              "akbar": "freeze",
+              "seller": "point"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Вот здесь написано",
+            "occurrence": 1,
+            "angle": "prop:deal",
+            "does": {
+              "akbar": "stuck",
+              "seller": "point"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "seller"
+          },
+          {
+            "idea": "story",
+            "cue": "Невозвратный залог",
+            "occurrence": 1,
+            "angle": "close:seller",
+            "does": {
+              "akbar": "stuck",
+              "seller": "say"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "seller"
+          },
+          {
+            "idea": "story",
+            "cue": "По закону деньги",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "stuck",
+              "seller": "shrug"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "seller"
+          },
+          {
+            "idea": "story",
+            "cue": "В Китае два",
+            "occurrence": 1,
+            "angle": "prop:diff",
+            "does": {
+              "akbar": "think",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "none",
+              "deal": "none",
+              "diff": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "С одним иероглифом",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "akbar": "one",
+              "seller": "wait"
+            },
+            "props": {
+              "diff": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "С другим",
+            "occurrence": 1,
+            "angle": "prop:diff",
+            "does": {
+              "akbar": "stuck",
+              "seller": "wait"
+            },
+            "props": {
+              "diff": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Три года я",
+            "occurrence": 1,
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "think",
+              "seller": "wait"
+            },
+            "props": {
+              "diff": "none",
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Но в договоре",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "stuck",
+              "seller": "listen"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "В этот момент",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "akbar": "stuck",
+              "farid": "enter",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "akbar",
+            "scene": {
+              "location": "warehouse",
+              "cast": [
+                "akbar",
+                "farid",
+                "seller"
+              ],
+              "marks": {
+                "akbar": 330,
+                "farid": 560,
+                "seller": 800
+              },
+              "spots": {
+                "left": 320,
+                "mid": 560,
+                "right": 770
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Он даже не",
+            "occurrence": 1,
+            "angle": "close:farid",
+            "does": {
+              "akbar": "stuck",
+              "farid": "wait",
+              "seller": "listen"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Акбар… это были",
+            "occurrence": 1,
+            "angle": "close:farid",
+            "does": {
+              "akbar": "stuck",
+              "farid": "ask",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "farid"
+          },
+          {
+            "idea": "story",
+            "cue": "на лечение моей",
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "freeze",
+              "farid": "ask",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "farid",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "Ты сказал, что",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "freeze",
+              "farid": "demand",
+              "seller": "wait"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "farid"
+          },
+          {
+            "idea": "story",
+            "cue": "Чэнь усмехается",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "akbar": "stuck",
+              "farid": "wait",
+              "seller": "leave"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "А Фарид кладёт",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "stuck",
+              "farid": "give",
+              "seller": "away"
+            },
+            "props": {
+              "box": "table:left",
+              "deal": "none",
+              "pass": "farid"
+            },
+            "voice": "akbar",
+            "contact": {
+              "pass": {
+                "actor": "farid",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "и молча выходит",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "akbar": "stuck",
+              "farid": "leave",
+              "seller": "away"
+            },
+            "props": {
+              "box": "table:left",
+              "pass": "table:right"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Я остаюсь один",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "akbar": "stuck"
+            },
+            "props": {
+              "box": "table:left",
+              "pass": "table:right",
               "phone": "akbar"
             },
+            "voice": "akbar",
+            "contact": {
+              "phone": {
+                "actor": "akbar",
+                "hand": "near"
+              }
+            },
             "scene": {
-              "location": "practice",
+              "location": "warehouse",
               "cast": [
                 "akbar"
               ],
@@ -585,29 +847,41 @@
                 "akbar": 520
               },
               "spots": {
-                "left": 448,
-                "mid": 642,
-                "right": 800
-              }
-            },
-            "contact": {
-              "phone": {
-                "actor": "akbar",
-                "hand": "near"
+                "left": 320,
+                "mid": 560,
+                "right": 770
               }
             }
           },
           {
             "idea": "story",
-            "cue": "Мне самому не",
+            "cue": "На счёте",
+            "occurrence": 1,
+            "angle": "prop:phone",
+            "does": {
+              "akbar": "hold"
+            },
+            "props": {
+              "box": "table:left",
+              "pass": "table:right",
+              "phone": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "А на экране",
             "occurrence": 1,
             "angle": "close:akbar",
             "does": {
               "akbar": "stuck"
             },
             "props": {
+              "box": "table:left",
+              "pass": "table:right",
               "phone": "akbar"
             },
+            "voice": "akbar",
             "contact": {
               "phone": {
                 "actor": "akbar",
@@ -617,143 +891,279 @@
           },
           {
             "idea": "story",
-            "cue": "И начать фразу",
+            "cue": "до пятницы не",
+            "occurrence": 1,
+            "angle": "prop:phone",
+            "does": {
+              "akbar": "freeze"
+            },
+            "props": {
+              "box": "table:left",
+              "pass": "table:right",
+              "phone": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Меня зовут Акбар",
             "occurrence": 1,
             "angle": "close:akbar",
             "does": {
               "akbar": "say"
             },
             "props": {
-              "phone": "akbar"
+              "box": "table:left",
+              "phone": "none",
+              "brand": "table:mid"
             },
-            "contact": {
-              "phone": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
+            "voice": "akbar"
           },
           {
             "idea": "story",
-            "cue": "А сейчас я",
+            "cue": "В Сучжоу я",
+            "angle": "prop:brand",
+            "does": {
+              "akbar": "say"
+            },
+            "props": {
+              "box": "table:left",
+              "phone": "none",
+              "brand": "table:mid"
+            },
+            "voice": "akbar",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "и HSK AI",
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "think"
+            },
+            "props": {
+              "box": "table:left",
+              "phone": "none",
+              "brand": "table:mid"
+            },
+            "voice": "akbar",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "чтобы люди не",
             "occurrence": 1,
             "angle": "wide",
             "does": {
-              "akbar": "shut",
-              "xiaoyu": "listen"
+              "akbar": "think"
             },
             "props": {
-              "one": "table:left",
-              "two": "table:mid",
-              "pen": "akbar",
-              "chair": "floor:xiaoyu"
+              "box": "table:left",
+              "brand": "table:mid"
             },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "А в итоге",
+            "occurrence": 1,
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "stuck"
+            },
+            "props": {
+              "box": "table:left",
+              "brand": "none",
+              "pass": "table:right"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Акбар, вставай",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "akbar": "listen",
+              "xiaoyu": "enter"
+            },
+            "props": {
+              "box": "table:mid",
+              "pass": "table:right"
+            },
+            "voice": "xiaoyu",
             "scene": {
-              "location": "exhibition",
+              "location": "warehouse",
               "cast": [
                 "akbar",
                 "xiaoyu"
               ],
               "marks": {
-                "akbar": 430,
-                "xiaoyu": 746
+                "akbar": 390,
+                "xiaoyu": 730
               },
               "spots": {
-                "left": 448,
-                "mid": 642,
-                "right": 800
-              }
-            },
-            "contact": {
-              "pen": {
-                "actor": "akbar",
-                "hand": "near"
+                "left": 360,
+                "mid": 560,
+                "right": 770
               }
             }
           },
           {
             "idea": "story",
-            "cue": "Через семь дней",
-            "occurrence": 1,
-            "angle": "prop:goal",
-            "does": {
-              "akbar": "point",
-              "xiaoyu": "read"
-            },
-            "props": {
-              "goal": "table:mid",
-              "pen": "akbar"
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Я нарисовал три",
-            "occurrence": 1,
-            "angle": "prop:check",
-            "does": {
-              "akbar": "write",
-              "xiaoyu": "wait"
-            },
-            "props": {
-              "goal": "none",
-              "check": "table:mid",
-              "pen": "table:mid"
-            },
-            "contact": {
-              "pen": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Пусть трое сами",
-            "occurrence": 1,
+            "cue": "Если будешь сидеть",
             "angle": "pair",
             "does": {
-              "akbar": "show",
-              "xiaoyu": "listen"
+              "akbar": "listen",
+              "xiaoyu": "say"
             },
             "props": {
-              "check": "akbar",
-              "pen": "table:right"
+              "box": "table:mid",
+              "pass": "table:right"
             },
-            "contact": {
-              "check": {
-                "actor": "akbar",
-                "hand": "near"
-              }
-            }
+            "voice": "xiaoyu",
+            "occurrence": 1
           },
           {
             "idea": "story",
-            "cue": "Хоть все трое",
-            "occurrence": 1,
+            "cue": "сорок две тысячи",
+            "occurrence": 2,
             "angle": "close:xiaoyu",
             "does": {
               "akbar": "listen",
-              "xiaoyu": "shrug"
+              "xiaoyu": "demand"
             },
             "props": {
-              "check": "akbar"
+              "box": "table:mid",
+              "pass": "table:right"
+            },
+            "voice": "xiaoyu"
+          },
+          {
+            "idea": "story",
+            "cue": "Сяоюй",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "listen",
+              "xiaoyu": "give"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "xiaoyu"
+            },
+            "voice": "akbar",
+            "contact": {
+              "one": {
+                "actor": "xiaoyu",
+                "hand": "near"
+              }
             }
           },
           {
             "idea": "story",
-            "cue": "Главное, чтобы я",
+            "cue": "просто вскрывает самую",
+            "occurrence": 1,
+            "angle": "hand:xiaoyu",
+            "does": {
+              "akbar": "listen",
+              "xiaoyu": "show"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "xiaoyu"
+            },
+            "voice": "akbar",
+            "contact": {
+              "one": {
+                "actor": "xiaoyu",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Подожди… обложки",
+            "occurrence": 1,
+            "angle": "close:xiaoyu",
+            "does": {
+              "akbar": "understand",
+              "xiaoyu": "say"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:right"
+            },
+            "voice": "xiaoyu"
+          },
+          {
+            "idea": "story",
+            "cue": "испорчены, да",
+            "angle": "pair",
+            "does": {
+              "akbar": "understand",
+              "xiaoyu": "show"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:right"
+            },
+            "voice": "xiaoyu",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "Но бумага внутри",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "understand",
+              "xiaoyu": "show"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "xiaoyu"
+            },
+            "voice": "xiaoyu",
+            "contact": {
+              "one": {
+                "actor": "xiaoyu",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Посмотри на плотность",
+            "angle": "close:xiaoyu",
+            "does": {
+              "akbar": "understand",
+              "xiaoyu": "point"
+            },
+            "props": {
+              "box": "table:mid",
+              "one": "table:right"
+            },
+            "voice": "xiaoyu",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "Я поднимаю со",
             "occurrence": 1,
             "angle": "pair",
             "does": {
               "akbar": "give",
-              "xiaoyu": "take"
+              "xiaoyu": "listen"
             },
             "props": {
-              "check": "table:mid",
-              "pen": "xiaoyu"
+              "box": "none",
+              "one": "table:right",
+              "label": "akbar"
             },
+            "voice": "akbar",
             "contact": {
-              "check": {
+              "label": {
                 "actor": "akbar",
                 "hand": "near"
               }
@@ -761,342 +1171,519 @@
           },
           {
             "idea": "story",
-            "cue": "Утром вернулся тот",
+            "cue": "хочу выбросить",
             "occurrence": 1,
-            "angle": "wide",
-            "does": {
-              "akbar": "wait",
-              "farid": "enter"
-            },
-            "props": {
-              "one": "table:left",
-              "two": "table:mid",
-              "check": "table:right",
-              "chair": "floor:right"
-            },
-            "scene": {
-              "location": "exhibition",
-              "cast": [
-                "akbar",
-                "farid"
-              ],
-              "marks": {
-                "akbar": 430,
-                "farid": 754
-              },
-              "spots": {
-                "left": 448,
-                "mid": 642,
-                "right": 930
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "Подвинул стул",
-            "occurrence": 1,
-            "angle": "pair",
-            "does": {
-              "akbar": "wait",
-              "farid": "move-chair"
-            },
-            "props": {
-              "chair": "floor:farid"
-            },
-            "contact": {
-              "chair": {
-                "actor": "farid",
-                "hand": "far"
-              }
-            }
-          },
-          {
-            "idea": "story",
-            "cue": "И сел ко",
-            "occurrence": 1,
-            "angle": "pair",
+            "angle": "close:akbar",
             "does": {
               "akbar": "freeze",
-              "farid": "turnback"
+              "xiaoyu": "listen"
             },
             "props": {
-              "chair": "floor:farid"
-            }
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
           },
           {
             "idea": "story",
-            "cue": "Так. Теперь я",
+            "cue": "Чэнь клялся, что",
             "occurrence": 1,
             "angle": "pair",
             "does": {
               "akbar": "think",
-              "farid": "turnback"
+              "xiaoyu": "listen"
             },
-            "props": {},
-            "voice": "farid"
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "печатали на его",
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "demand",
+              "xiaoyu": "listen"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "и она не",
+            "occurrence": 1,
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "no",
+              "xiaoyu": "listen"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Но на дне",
+            "occurrence": 1,
+            "angle": "prop:label",
+            "does": {
+              "akbar": "point",
+              "xiaoyu": "listen"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "забыл содрать старую",
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "point",
+              "xiaoyu": "freeze"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "Там адрес совсем",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "point",
+              "xiaoyu": "freeze"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "и цена в",
+            "occurrence": 1,
+            "angle": "prop:label",
+            "does": {
+              "akbar": "demand",
+              "xiaoyu": "freeze"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "чем он взял",
+            "angle": "pair",
+            "does": {
+              "akbar": "demand",
+              "xiaoyu": "freeze"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "Акбар… он",
+            "occurrence": 1,
+            "angle": "close:xiaoyu",
+            "does": {
+              "akbar": "listen",
+              "xiaoyu": "ask"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "xiaoyu"
+          },
+          {
+            "idea": "story",
+            "cue": "не просто продал",
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "freeze",
+              "xiaoyu": "ask"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "xiaoyu",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "Он нас подставил",
+            "angle": "pair",
+            "does": {
+              "akbar": "freeze",
+              "xiaoyu": "demand"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "xiaoyu",
+            "occurrence": 1
+          },
+          {
+            "idea": "story",
+            "cue": "У меня семь",
+            "occurrence": 1,
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "demand",
+              "xiaoyu": "listen"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "Завтра в пять",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "one",
+              "xiaoyu": "yes"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar"
+          },
+          {
+            "idea": "story",
+            "cue": "я еду на",
+            "angle": "wide",
+            "does": {
+              "akbar": "demand",
+              "xiaoyu": "yes"
+            },
+            "props": {
+              "one": "table:right",
+              "label": "table:mid"
+            },
+            "voice": "akbar",
+            "occurrence": 1
           }
         ]
       },
       "beats": [
         [
-          "Я попросил одну. Зачем мне вторая?",
-          "give",
-          "ask",
+          "Сорок две тысячи юаней.",
+          "stuck",
+          "wait",
           "pair",
           {
-            "one": "table:left",
-            "two": "panda"
+            "box": "table:mid"
           },
-          "rabbit",
+          "seller",
+          "akbar"
+        ],
+        [
+          "Все деньги, которые мы с другом копили два года, и часть заняли у его семьи.",
+          "stuck",
+          "wait",
+          "close:akbar",
+          {},
+          "seller",
+          "akbar"
+        ],
+        [
+          "Я вскрываю первую коробку на складе в Сучжоу, и у меня холодеют руки.",
+          "take",
+          "wait",
+          "pair",
+          {
+            "one": "akbar"
+          },
+          "seller",
+          "akbar"
+        ],
+        [
+          "Половина партии, брак. Размытая печать, мокрый картон, чужой тираж.",
+          "show",
+          "wait",
+          "prop:box",
+          {},
+          "seller",
+          "akbar"
+        ],
+        [
+          "А ты чего такой бледный, студент? Товар ты принял. Денег назад не будет.",
+          "freeze",
+          "say",
+          "close:seller",
+          {},
+          "seller",
+          "seller"
+        ],
+        [
+          "Подожди, Чэнь! Мы договаривались: если брак, ты возвращаешь аванс!",
+          "demand",
+          "listen",
+          "close:akbar",
+          {},
+          "seller",
+          "akbar"
+        ],
+        [
+          "А ты договор глазами читал? Или только на слух?",
+          "stuck",
+          "ask",
+          "close:seller",
+          {},
+          "seller",
+          "seller"
+        ],
+        [
+          "Он швыряет на коробку мятый лист и тычет пальцем в два иероглифа.",
+          "freeze",
+          "give",
+          "pair",
+          {
+            "deal": "seller"
+          },
+          "seller",
+          "akbar"
+        ],
+        [
+          "Вот здесь написано динцзинь. Невозвратный залог. По закону деньги сгорают.",
+          "stuck",
+          "point",
+          "prop:deal",
+          {
+            "deal": "table:mid",
+            "box": "none"
+          },
+          "seller",
+          "seller"
+        ],
+        [
+          "В Китае два слова звучат одинаково: динцзинь.",
+          "think",
+          "wait",
+          "prop:diff",
+          {
+            "diff": "table:mid",
+            "deal": "none"
+          },
+          "seller",
+          "akbar"
+        ],
+        [
+          "С одним иероглифом, возвратный аванс. С другим, ты теряешь всё.",
+          "stuck",
+          "wait",
+          "prop:diff",
+          {},
+          "seller",
+          "akbar"
+        ],
+        [
+          "Три года я учил китайский по учебникам. Но в договоре перепутал один знак.",
+          "stuck",
+          "wait",
+          "close:akbar",
+          {},
+          "seller",
+          "akbar"
+        ],
+        [
+          "В этот момент на склад заходит Фарид. Он даже не кричит.",
+          "stuck",
+          "enter",
+          "pair",
+          {},
+          "farid",
+          "akbar"
+        ],
+        [
+          "Акбар… это были деньги на лечение моей мамы. Ты сказал, что проверил каждый иероглиф.",
+          "stuck",
+          "ask",
+          "close:farid",
+          {},
+          "farid",
           "farid"
         ],
         [
-          "Он поднял один палец. Я положил две тетради.",
-          "show",
-          "point",
-          "wide",
-          {
-            "two": "table:right"
-          },
-          "rabbit"
-        ],
-        [
-          "И ещё придержал их, чтобы не упали.",
-          "reach",
-          "freeze",
-          "prop:two",
-          null,
-          "rabbit"
-        ],
-        [
-          "Парень убрал руку. Я убрал вторую.",
-          "take",
-          "no",
-          "pair",
-          {
-            "two": "panda"
-          },
-          "rabbit"
-        ],
-        [
-          "Первую он тоже не взял.",
-          "freeze",
-          "leave",
-          "close:panda",
-          {
-            "two": "none"
-          },
-          "rabbit"
-        ],
-        [
-          "В Сучжоу мы репетировали перед студенческой выставкой.",
-          "wait",
-          "enter",
-          "wide",
-          {
-            "one": "table:mid",
-            "pen": "table:right"
-          },
-          "crane"
-        ],
-        [
-          "Сяоюй села на его место.",
-          "listen",
-          "think",
-          "pair",
-          null,
-          "crane"
-        ],
-        [
-          "Акбар, что он тебе сказал?",
-          "think",
-          "ask",
-          "close:crane",
-          null,
-          "crane",
-          "xiaoyu"
-        ],
-        [
-          "Одну. Я же слышал.",
-          "say",
-          "wait",
-          "close:panda",
-          null,
-          "crane"
-        ],
-        [
-          "А одну чего?",
+          "Чэнь усмехается, бросает ключи и уходит под дождь.",
           "stuck",
-          "ask",
+          "leave",
           "pair",
-          null,
-          "crane",
-          "xiaoyu"
+          {},
+          "seller",
+          "akbar"
         ],
         [
-          "Я потянулся за ручкой. И вспомнил свой первый день.",
-          "reach",
-          "listen",
-          "wide",
+          "А Фарид кладёт свой пропуск на мокрые коробки и молча выходит на улицу.",
+          "stuck",
+          "leave",
+          "pair",
           {
-            "pen": "panda"
+            "pass": "table:right"
           },
-          "crane"
+          "farid",
+          "akbar"
         ],
         [
-          "В библиотеке я десять раз повторил одну фразу.",
-          "read",
+          "Я остаюсь один на холодном складе. На счёте, сто восемьдесят юаней.",
+          "hold",
           "wait",
-          "prop:book",
+          "close:akbar",
           {
-            "book": "table:mid",
+            "phone": "akbar",
             "one": "none"
           },
-          "crane"
+          "farid",
+          "akbar"
         ],
         [
-          "В магазине открыл рот. Продавец ждал.",
+          "А на экране сообщение от хозяина: до пятницы не заплатишь аренду, меняю замки.",
           "stuck",
-          "listen",
-          "pair",
-          null,
-          "crane"
-        ],
-        [
-          "За мной кто-то поставил на прилавок пакет.",
-          "freeze",
-          "point",
-          "close:panda",
-          null,
-          "crane"
-        ],
-        [
-          "Я вышел с пустыми руками.",
-          "away",
           "wait",
-          "wide",
-          {
-            "book": "none",
-            "pen": "none"
-          },
-          "crane"
+          "prop:phone",
+          {},
+          "farid",
+          "akbar"
         ],
         [
-          "Потом я добавил в HSK AI голосовую практику.",
-          "enter",
-          "listen",
-          "pair",
+          "Меня зовут Акбар. В Сучжоу я строил HSK AI и HSK AI SHOP, чтобы люди не обжигались о китайский.",
+          "say",
+          "wait",
+          "close:akbar",
           {
-            "app": "table:left",
-            "phone": "panda"
+            "brand": "table:left"
           },
-          "crane"
+          "farid",
+          "akbar"
         ],
         [
-          "Мне самому не хватало места, где можно запнуться.",
+          "А в итоге сам проиграл одному иероглифу.",
           "think",
           "wait",
-          "close:panda",
-          null,
-          "crane"
-        ],
-        [
-          "И начать фразу заново.",
-          "say",
-          "yes",
-          "pair",
-          {
-            "phone": "table:left",
-            "app": "none"
-          },
-          "crane"
-        ],
-        [
-          "А сейчас я даже не дал ему договорить.",
-          "shut",
-          "listen",
           "wide",
-          {
-            "phone": "none",
-            "pen": "panda"
-          },
-          "crane"
+          {},
+          "farid",
+          "akbar"
         ],
         [
-          "Через семь дней мне выступать на китайском. Всего девяносто секунд.",
-          "point",
-          "read",
-          "prop:goal",
-          {
-            "goal": "table:mid"
-          },
-          "crane"
-        ],
-        [
-          "Я нарисовал три пустых квадрата.",
-          "write",
-          "wait",
-          "wide",
-          {
-            "goal": "none",
-            "check": "table:mid"
-          },
-          "crane"
-        ],
-        [
-          "Пусть трое сами разберутся, что лежит на столе.",
-          "show",
+          "Акбар, вставай. Если будешь сидеть на полу, сорок две тысячи сами не вернутся.",
           "listen",
-          "pair",
-          {
-            "check": "panda",
-            "pen": "none"
-          },
-          "crane"
+          "demand",
+          "close:xiaoyu",
+          {},
+          "xiaoyu",
+          "xiaoyu"
         ],
         [
-          "Хоть все трое скажут «нет».",
-          "yes",
-          "shrug",
-          "close:crane",
-          null,
-          "crane"
-        ],
-        [
-          "Главное, чтобы я за них не решил.",
-          "give",
+          "Сяоюй, моя однокурсница. Она не жалеет меня, просто вскрывает самую нижнюю коробку.",
+          "listen",
           "take",
           "pair",
           {
-            "check": "table:mid",
-            "pen": "crane"
+            "one": "xiaoyu"
           },
-          "crane"
+          "xiaoyu",
+          "akbar"
         ],
         [
-          "Утром вернулся тот парень. Фарид. Подвинул стул.",
-          "wait",
-          "reach",
-          "wide",
-          null,
-          "rabbit"
+          "Подожди… обложки испорчены, да. Но бумага внутри сухая. Посмотри на плотность листа!",
+          "understand",
+          "show",
+          "close:xiaoyu",
+          {},
+          "xiaoyu",
+          "xiaoyu"
         ],
         [
-          "И сел ко мне спиной.",
+          "Я поднимаю со дна рваную картонку, хочу выбросить, и замираю.",
           "freeze",
-          "away",
-          "close:panda",
-          null,
-          "rabbit"
+          "listen",
+          "close:akbar",
+          {
+            "label": "akbar",
+            "phone": "none"
+          },
+          "xiaoyu",
+          "akbar"
         ],
         [
-          "Так. Теперь я смогу выбрать.",
+          "Чэнь клялся, что эту партию печатали на его фабрике и она не стоит ни юаня.",
           "think",
-          "rest",
-          "prop:check",
-          null,
-          "rabbit",
-          "farid"
+          "listen",
+          "pair",
+          {
+            "label": "table:mid",
+            "diff": "none"
+          },
+          "xiaoyu",
+          "akbar"
+        ],
+        [
+          "Но на дне коробки он забыл содрать старую наклейку.",
+          "point",
+          "listen",
+          "prop:label",
+          {},
+          "xiaoyu",
+          "akbar"
+        ],
+        [
+          "Там адрес совсем другого завода, и цена в три раза ниже, чем он взял с нас.",
+          "point",
+          "freeze",
+          "prop:label",
+          {},
+          "xiaoyu",
+          "akbar"
+        ],
+        [
+          "Акбар… он не просто продал нам брак. Он нас подставил.",
+          "listen",
+          "freeze",
+          "close:xiaoyu",
+          {},
+          "xiaoyu",
+          "xiaoyu"
+        ],
+        [
+          "У меня семь дней, чтобы вернуть деньги Фарида. Завтра в пять утра я еду на этот завод.",
+          "demand",
+          "listen",
+          "close:akbar",
+          {},
+          "xiaoyu",
+          "akbar"
         ]
       ]
     },

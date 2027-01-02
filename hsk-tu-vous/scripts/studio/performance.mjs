@@ -20,9 +20,10 @@ export const LOCATIONS = {
   library: { table: true, ground: 1360, edge: [-480, 1540] },
   bookshop: { table: true, ground: 1360, edge: [-480, 1540] },
   practice: { table: true, ground: 1360, edge: [-480, 1540] },
+  warehouse: { table: true, ground: 1360, edge: [-480, 1540] },
 };
 export const PROPS =
-  "menu cup teapot glass bill coins card book phone timer pencil notebook product bag ticket pass bowl laptop film horse brain bolt tile tone chair".split(
+  "menu cup teapot glass bill coins card book phone timer pencil notebook product bag ticket pass bowl laptop film horse brain bolt tile tone chair crate contract".split(
     " ",
   );
 const TAU = Math.PI * 2;
@@ -730,8 +731,20 @@ function aim(stage, shot) {
       x = p.x;
       y = p.y - 112;
       if (Object.keys(stage.marks).every(isSerialHuman)) {
-        z = stage.props[id]?.kind === "bag" ? 2.5 : 3.25;
-        y = stage.props[id]?.kind === "bag" ? p.y - 45 : p.y + 8;
+        const propKind = stage.props[id]?.kind;
+        if (propKind === "bag") {
+          z = 2.5;
+          y = p.y - 45;
+        } else if (propKind === "crate" || propKind === "contract") {
+          z = propKind === "contract" ? 2.45 : 2.55;
+          y = p.y - 68;
+        } else if (propKind === "phone") {
+          z = 2.75;
+          y = p.y - 95;
+        } else {
+          z = 3.25;
+          y = p.y + 8;
+        }
       }
     }
   } else if (kind === "pair") {

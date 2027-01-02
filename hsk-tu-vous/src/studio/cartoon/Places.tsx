@@ -352,7 +352,11 @@ function Dashboard({ f }: { f: number }) {
   );
 }
 export function Backdrop({ place, f, shot }: View & { place: string }) {
-  if (["exhibition", "library", "bookshop", "practice"].includes(place))
+  if (
+    ["exhibition", "library", "bookshop", "practice", "warehouse"].includes(
+      place,
+    )
+  )
     return <BookRoom place={place} f={f} />;
   if (place === "carriage")
     return (
@@ -378,8 +382,12 @@ export function Front({
   f: number;
   tableY?: number;
 }) {
-  if (["exhibition", "library", "bookshop", "practice"].includes(place))
-    return <BookTable top={tableY} />;
+  if (
+    ["exhibition", "library", "bookshop", "practice", "warehouse"].includes(
+      place,
+    )
+  )
+    return <BookTable top={tableY} warehouse={place === "warehouse"} />;
   if (place === "cafe" || place === "desk")
     return (
       <g transform="translate(84 558)">

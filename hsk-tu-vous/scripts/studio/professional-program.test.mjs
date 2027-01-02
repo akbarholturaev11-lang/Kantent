@@ -287,10 +287,26 @@ test("every serial character keeps one unique season-locked free voice across al
     [...seenSpeakers].sort(),
     ["akbar", "farid", "noziya", "seller", "xiaoyu"],
   );
-  // Episode 1 must switch cleanly between Farid, Akbar, and Xiaoyu (7 merged turns)
+  // Episode 1 V5 switches cleanly across Akbar, Chen (seller), Farid, and Xiaoyu (15 merged turns)
   const ep1 = professionalBrief("expert-serial-001").story;
   assert.deepEqual(
     ep1.speechTurns.map((t) => t.speaker),
-    ["farid", "akbar", "xiaoyu", "akbar", "xiaoyu", "akbar", "farid"],
+    [
+      "akbar",
+      "seller",
+      "akbar",
+      "seller",
+      "akbar",
+      "seller",
+      "akbar",
+      "farid",
+      "akbar",
+      "xiaoyu",
+      "akbar",
+      "xiaoyu",
+      "akbar",
+      "xiaoyu",
+      "akbar",
+    ],
   );
 });

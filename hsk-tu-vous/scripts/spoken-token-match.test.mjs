@@ -356,4 +356,18 @@ test("RU city spelling keeps the observed token interval and does not admit anot
  assert.equal(match("двенадцать","12"),true);
  assert.equal(match("одну","1"),true);
  assert.equal(match("девяносто","80"),false);
+ // Real 2027-01-02 multi-voice Episode 1 V5 Whisper RU spellings & compound numbers.
+ assert.equal(match("Чэнь","Чень"),true);
+ assert.equal(match("динцзинь","диндзинь"),true);
+ assert.equal(match("Чэнь","Фэнь"),false);
+ const nums=alignSpokenTokens(
+  [{text:"сорок"},{text:"две"},{text:"тысячи"},{text:"сто"},{text:"восемьдесят"}],
+  [{text:"42",startMs:0,endMs:500},{text:"тысячи",startMs:500,endMs:900},{text:"180",startMs:1000,endMs:1700}],
+  match,
+ );
+ assert.equal(nums.failedAt,undefined);
+ assert.equal(nums.aligned.length,5);
+ assert.equal(nums.aligned[0].sharedBy,2);
+ assert.equal(nums.aligned[3].sharedBy,2);
+ assert.notEqual(alignSpokenTokens([{text:"сорок"},{text:"три"}], [{text:"42",startMs:0,endMs:500}], match).failedAt,undefined);
 });

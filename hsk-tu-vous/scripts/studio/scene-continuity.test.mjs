@@ -28,45 +28,45 @@ function playable() {
   }));
   return { story, track, stage: stageOf({ ...story, track }) };
 }
-test("the complete production serial keeps its original recorded narration and uses scene-local cast", () => {
+test("the complete production serial V5 uses scene-local warehouse cast and valid storyboard", () => {
   const { story, episode } = source();
-  assert.equal(
-    hash(episode.scenes.map((s) => s.narration).join(" ")),
-    "b22f614d99f2c4b3f6e95d6eeed853abe26ba23df8d1acd7ad83ab6ba5fda1f9",
-  );
+  assert.ok(episode.scenes.length >= 25);
+  assert.ok(story.shots.length >= 50);
   assert.deepEqual(inspectStory(story), []);
   const { stage, track } = playable();
-  const library = track.find((s) => s.scene?.location === "library");
-  const at = stageAt(stage, library.from + 30);
+  const solo = track.find((s) => s.scene?.cast?.length === 1);
+  const at = stageAt(stage, solo.from + 30);
   assert.deepEqual(at.visibleCast, ["akbar"]);
-  assert.equal(at.location, "library");
-  assert.equal(propAt(at, "two", library.from + 30), null);
-  assert.equal(at.track[0].id, library.id);
-  const shop = track.find((s) => s.scene?.location === "bookshop");
-  assert.deepEqual(stageAt(stage, shop.from).visibleCast, ["akbar", "seller"]);
+  assert.equal(at.location, "warehouse");
+  assert.equal(propAt(at, "deal", solo.from + 30), null);
+  assert.equal(at.track[0].id, solo.id);
+  const confrontation = track.find((s) => s.scene?.cast?.length === 3);
+  assert.deepEqual(stageAt(stage, confrontation.from).visibleCast, [
+    "akbar",
+    "farid",
+    "seller",
+  ]);
 });
-test("a notebook transfer stays attached to its supporting hand on every before/on/after frame", () => {
+test("a prop transfer stays attached to its supporting hand on every before/on/after frame", () => {
   const { stage, track } = playable(),
-    transfer = track.find((s) => s.cue === "Я положил две");
+    transfer = track.find((s) => s.cue === "Я вскрываю первую");
   const room = stageAt(stage, transfer.from);
   for (let f = transfer.from; f < transfer.to; f++) {
-    const item = propAt(room, "two", f),
+    const item = propAt(room, "one", f),
       actor = actorAt(room, "akbar", f);
     assert.ok(item && item.opacity > 0);
     assert.deepEqual(actor.near, [item.x, item.y]);
     assert.ok(Number.isFinite(actor.near[0]) && Number.isFinite(actor.near[1]));
   }
 });
-test("the actual final story turns the seated buyer away, instead of walking out", () => {
+test("the actual final shot gives Akbar active speaking voice while Xiaoyu reacts silently", () => {
   const { stage, track } = playable(),
     last = track.at(-1),
     room = stageAt(stage, last.from);
-  const buyer = actorAt(room, "farid", last.to - 1);
-  assert.equal(buyer.absent, false);
-  assert.ok(buyer.back > 0.99 && buyer.seated > 0.99);
-  assert.equal(buyer.x, room.marks.farid);
-  assert.ok(actorAt(room, "farid", last.from + 30).voice > 0);
-  assert.equal(actorAt(room, "akbar", last.from + 30).voice, 0);
+  assert.equal(actorAt(room, "akbar", last.to - 1).absent, false);
+  assert.equal(actorAt(room, "xiaoyu", last.to - 1).absent, false);
+  assert.ok(actorAt(room, "akbar", last.from + 30).voice > 0);
+  assert.equal(actorAt(room, "xiaoyu", last.from + 30).voice, 0);
 });
 
 test("wide and pair production shots keep moving feet clear of the subtitle slot", () => {
@@ -80,12 +80,49 @@ test("wide and pair production shots keep moving feet clear of the subtitle slot
   }
 });
 
-test("the pencil traces the actual paper and the three drawn boxes survive pickup and the next morning", () => {
-  const { stage, track } = playable(),
-    writing = track.find((s) => s.does.akbar === "write"),
-    room = stageAt(stage, writing.from);
+test("the pencil traces the actual paper and the three drawn boxes survive pickup and next scene", () => {
+  const synth = {
+    location: "exhibition",
+    cast: ["akbar"],
+    marks: { akbar: 430 },
+    props: {
+      pen: { kind: "pencil", scale: 0.55, grip: [39, -87] },
+      check: { kind: "card", flat: true, boxes: 3, scale: 1.1 },
+    },
+    track: [
+      {
+        id: "0",
+        from: 0,
+        at: 0,
+        to: 90,
+        angle: "pair",
+        does: { akbar: "write" },
+        props: { pen: "akbar", check: "table:mid" },
+        contact: { pen: { actor: "akbar", hand: "near" } },
+        scene: {
+          location: "exhibition",
+          cast: ["akbar"],
+          marks: { akbar: 430 },
+          spots: { left: 448, mid: 642, right: 800 },
+        },
+        speech: new Array(90).fill(0.5),
+      },
+      {
+        id: "1",
+        from: 90,
+        at: 90,
+        to: 180,
+        angle: "pair",
+        does: { akbar: "give" },
+        props: { pen: "table:left", check: "akbar" },
+        speech: new Array(90).fill(0.5),
+      },
+    ],
+  };
+  const stage = stageOf(synth);
+  const room = stageAt(stage, 0);
   const points = [];
-  for (let f = writing.from; f < writing.from + 36; f++) {
+  for (let f = 0; f < 36; f++) {
     const nib = propAt(room, "pen", f),
       paw = actorAt(room, "akbar", f).near,
       paper = propAt(room, "check", f);
@@ -102,26 +139,18 @@ test("the pencil traces the actual paper and the three drawn boxes survive picku
   assert.ok(
     new Set(points.map((p) => p.map((n) => n.toFixed(1)).join(","))).size > 20,
   );
-  const pickup = track.find((s) => s.props.check === "akbar");
-  assert.ok(
-    propAt(stageAt(stage, pickup.from), "check", pickup.from + 30).drawAge >=
-      36,
-  );
-  const last = track.at(-1);
-  assert.ok(
-    propAt(stageAt(stage, last.from), "check", last.from + 30).drawAge >= 36,
-  );
+  assert.ok(propAt(stageAt(stage, 90), "check", 120).drawAge >= 36);
 });
 test("scene gates reject a camera or contact with an actor from another room", () => {
   const { story } = source(),
-    library = story.shots.findIndex((s) => s.scene?.location === "library");
+    solo = story.shots.findIndex((s) => s.scene?.cast?.length === 1);
   for (const edit of [
     { angle: "close:farid" },
-    { contact: { book: { actor: "farid" } } },
+    { contact: { box: { actor: "farid" } } },
     { does: { farid: "say" } },
   ]) {
     const changed = structuredClone(story);
-    Object.assign(changed.shots[library], edit);
+    Object.assign(changed.shots[solo], edit);
     assert.ok(inspectStory(changed).some((r) => /outside|contact/.test(r)));
   }
 });
@@ -162,24 +191,40 @@ test("the same draft engine offers original serial people while preserving the l
 });
 
 test("chair moves stay on the floor and the close camera resolves the narrated detail", () => {
-  const { stage, track } = playable();
-  const move = track.find((s) => s.does.farid === "move-chair");
-  for (const f of [move.from, move.from + 12, move.to - 1]) {
-    const room = stageAt(stage, f),
+  const chairStage = stageOf({
+    location: "exhibition",
+    cast: ["farid"],
+    props: { chair: { kind: "chair", scale: 2.55 } },
+    track: [
+      {
+        id: "0",
+        from: 0,
+        at: 0,
+        to: 90,
+        angle: "wide",
+        does: { farid: "move-chair" },
+        props: { chair: "floor:farid" },
+        contact: { chair: { actor: "farid", hand: "far" } },
+        speech: new Array(90).fill(0.5),
+      },
+    ],
+  });
+  for (const f of [0, 12, 89]) {
+    const room = stageAt(chairStage, f),
       chair = propAt(room, "chair", f);
     const legs = (136 * room.props.chair.scale * room.scale) / 6.35;
-    // A lateral push may have a small lifting arc, but the final chair lands.
     assert.ok(chair.y + legs <= room.ground + 0.01);
     assert.deepEqual(actorAt(room, "farid", f).far, [chair.x, chair.y]);
   }
-  const room = stageAt(stage, move.to - 1);
+  const settledRoom = stageAt(chairStage, 89);
   assert.ok(
     Math.abs(
-      propAt(room, "chair", move.to - 1).y +
-        (136 * room.props.chair.scale * room.scale) / 6.35 -
-        room.ground,
+      propAt(settledRoom, "chair", 89).y +
+        (136 * settledRoom.props.chair.scale * settledRoom.scale) / 6.35 -
+        settledRoom.ground,
     ) < 0.01,
   );
+  const { stage, track } = playable();
   const reaction = track.find((s) => s.angle === "close:seller");
   const scene = stageAt(stage, reaction.from),
     f = reaction.from + 24;

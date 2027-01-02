@@ -506,6 +506,34 @@ export function PropArt({
                 fill="#ff6a55"
               />
             </g>
+          ) : lines.length > 0 ? (
+            <g>
+              <rect x="-54" y="-218" width="108" height="202" rx="14" fill="#18222c" />
+              <text
+                y="-164"
+                textAnchor="middle"
+                fontSize="30"
+                fontWeight="850"
+                fontFamily={FONT}
+                fill="#ffe6a8"
+              >
+                {text}
+              </text>
+              <rect x="-50" y="-140" width="100" height="92" rx="10" fill="#a83428" />
+              {lines.slice(0, 3).map((row, idx) => (
+                <text
+                  key={idx}
+                  y={-110 + idx * 24}
+                  textAnchor="middle"
+                  fontSize="12.5"
+                  fontWeight="800"
+                  fontFamily={FONT}
+                  fill="#fff7ee"
+                >
+                  {row}
+                </text>
+              ))}
+            </g>
           ) : (
             <text
               y="-102"
@@ -521,6 +549,51 @@ export function PropArt({
         </g>
       );
     case "pass":
+      if (text === "СКЛАД")
+        return (
+          <g transform="translate(0 -6) rotate(-5)">
+            <rect
+              x="-86"
+              y="-120"
+              width="172"
+              height="120"
+              rx="14"
+              fill="#f4ebd6"
+              {...outline}
+              strokeWidth={5}
+            />
+            <path
+              d="M-84 -86V-106Q-84 -118 -72 -118H72Q84 -118 84 -106V-86Z"
+              fill="#354e5a"
+            />
+            <rect x="-24" y="-110" width="48" height="10" rx="5" fill="#1e2a30" />
+            <rect x="-66" y="-72" width="46" height="54" rx="8" fill="#c7bba4" />
+            <circle cx="-43" cy="-53" r="11" fill="#5e6568" />
+            <path d="M-58 -24Q-43 -39 -28 -24Z" fill="#5e6568" />
+            <text
+              x="28"
+              y="-48"
+              textAnchor="middle"
+              fontSize="20"
+              fontWeight="850"
+              fontFamily={FONT}
+              fill="#2b2523"
+            >
+              ПРОПУСК
+            </text>
+            <text
+              x="28"
+              y="-24"
+              textAnchor="middle"
+              fontSize="18"
+              fontWeight="800"
+              fontFamily={FONT}
+              fill="#8e3025"
+            >
+              СКЛАД №4
+            </text>
+          </g>
+        );
       return (
         <g transform="translate(0 -6) rotate(-7)">
           <rect
@@ -1097,6 +1170,330 @@ export function PropArt({
       return <Bag at={[0, -160]} />;
     case "ticket":
       return <Ticket at={[0, 0]} front no={text} angle={-8} />;
+    case "crate": {
+      if (spec.variant === "label") {
+        // Flipped cardboard crate bottom revealing the forgotten factory shipping label
+        return (
+          <g>
+            <ellipse cy="8" rx="116" ry="18" fill="#12181d" opacity=".32" />
+            <rect
+              x="-112"
+              y="-146"
+              width="224"
+              height="150"
+              rx="8"
+              fill="#a88156"
+              stroke="#3b2c1f"
+              strokeWidth="6"
+            />
+            {/* Cardboard bottom flap seam */}
+            <path d="M-112 -72H112" stroke="#5b4430" strokeWidth="5" />
+            {/* Torn old white factory sticker */}
+            <g transform="translate(0 -72) rotate(-3)">
+              <path
+                d="M-84 -48H72L86 -32V48H-84Z"
+                fill="#f6efe0"
+                stroke="#3b2c1f"
+                strokeWidth="4"
+              />
+              <path d="M72 -48L72 -32H86" fill="#d9ccb2" stroke="#3b2c1f" strokeWidth="3" />
+              <rect x="-74" y="-38" width="136" height="24" rx="3" fill="#b83b2c" />
+              <text
+                x="-6"
+                y="-21"
+                textAnchor="middle"
+                fontFamily={FONT}
+                fontSize="16"
+                fontWeight="800"
+                fill="#fff6e5"
+              >
+                {text || "ЗАВОД №4"}
+              </text>
+              <text
+                x="-6"
+                y="14"
+                textAnchor="middle"
+                fontFamily={FONT}
+                fontSize="30"
+                fontWeight="900"
+                fill="#221c18"
+              >
+                {spec.sub || "¥14 000"}
+              </text>
+              {/* Crisp shipping barcode bars */}
+              {[-64, -56, -46, -34, -26, -14, -4, 8, 18, 28, 40, 50].map((bx, idx) => (
+                <rect
+                  key={bx}
+                  x={bx}
+                  y="24"
+                  width={idx % 3 === 0 ? 5 : 2.5}
+                  height="16"
+                  fill="#2b2523"
+                />
+              ))}
+            </g>
+          </g>
+        );
+      }
+      // Open damp cardboard warehouse crate with ruined misprinted batch inside
+      return (
+        <g>
+          <ellipse cy="8" rx="116" ry="18" fill="#12181d" opacity=".32" />
+          {/* Open back & side flaps */}
+          <path
+            d="M-104 -128L-136 -166L-18 -156L0 -128Z"
+            fill="#8b6844"
+            stroke="#3b2c1f"
+            strokeWidth="5"
+          />
+          <path
+            d="M104 -128L136 -166L18 -156L0 -128Z"
+            fill="#9b764e"
+            stroke="#3b2c1f"
+            strokeWidth="5"
+          />
+          {/* Inner ruined books peeking out */}
+          <rect
+            x="-76"
+            y="-148"
+            width="64"
+            height="34"
+            rx="3"
+            transform="rotate(-8 -44 -130)"
+            fill="#bd644a"
+            stroke="#3b2c1f"
+            strokeWidth="4"
+          />
+          <rect
+            x="4"
+            y="-152"
+            width="68"
+            height="36"
+            rx="3"
+            transform="rotate(6 38 -134)"
+            fill="#5c7d7c"
+            stroke="#3b2c1f"
+            strokeWidth="4"
+          />
+          {/* Main front cardboard crate face */}
+          <rect
+            x="-106"
+            y="-128"
+            width="212"
+            height="132"
+            rx="6"
+            fill="#b1885c"
+            stroke="#3b2c1f"
+            strokeWidth="6"
+          />
+          {/* Torn packing tape */}
+          <path
+            d="M-106 -110H106"
+            stroke="#d8c399"
+            strokeWidth="12"
+            opacity=".6"
+          />
+          {/* Dark soggy water-damage stain on corner */}
+          <path
+            d="M-104 -46Q-48 -58 -24 4H-104Z"
+            fill="#4e3a28"
+            opacity=".52"
+          />
+          {/* Stamp marking */}
+          <rect
+            x="22"
+            y="-88"
+            width="66"
+            height="42"
+            rx="4"
+            fill="none"
+            stroke="#8e3025"
+            strokeWidth="4"
+            opacity=".85"
+          />
+          <text
+            x="55"
+            y="-61"
+            textAnchor="middle"
+            fontFamily={FONT}
+            fontSize="19"
+            fontWeight="850"
+            fill="#8e3025"
+          >
+            {text || "БРАК"}
+          </text>
+        </g>
+      );
+    }
+    case "contract": {
+      if (spec.variant === "compare") {
+        // High-contrast save-worthy visual comparison: 定金 (forfeit) vs 订金 (refundable)
+        return (
+          <g transform="translate(0 -14)">
+            <rect
+              x="-190"
+              y="-182"
+              width="380"
+              height="194"
+              rx="18"
+              fill="#f8f1de"
+              stroke="#2b2523"
+              strokeWidth="6"
+            />
+            <text
+              x="0"
+              y="-144"
+              textAnchor="middle"
+              fontFamily={FONT}
+              fontSize="24"
+              fontWeight="850"
+              fill="#5d5146"
+            >
+              dìngjīn · ДВА ИЕРОГЛИФА
+            </text>
+            {/* Left panel: 定金 (forfeit red) */}
+            <rect
+              x="-174"
+              y="-128"
+              width="164"
+              height="124"
+              rx="12"
+              fill="#f6dcd6"
+              stroke="#b83b2c"
+              strokeWidth="4"
+            />
+            <text
+              x="-92"
+              y="-64"
+              textAnchor="middle"
+              fontFamily={HANZI_FONT}
+              fontSize="56"
+              fontWeight="850"
+              fill="#a3291c"
+            >
+              定金
+            </text>
+            <text
+              x="-92"
+              y="-24"
+              textAnchor="middle"
+              fontFamily={FONT}
+              fontSize="15.5"
+              fontWeight="800"
+              fill="#8a2419"
+            >
+              ✕ залог (сгорает)
+            </text>
+            {/* Right panel: 订金 (refundable teal) */}
+            <rect
+              x="10"
+              y="-128"
+              width="164"
+              height="124"
+              rx="12"
+              fill="#d8ece7"
+              stroke="#267365"
+              strokeWidth="4"
+            />
+            <text
+              x="92"
+              y="-64"
+              textAnchor="middle"
+              fontFamily={HANZI_FONT}
+              fontSize="56"
+              fontWeight="850"
+              fill="#1c5c50"
+            >
+              订金
+            </text>
+            <text
+              x="92"
+              y="-24"
+              textAnchor="middle"
+              fontFamily={FONT}
+              fontSize="15.5"
+              fontWeight="800"
+              fill="#185247"
+            >
+              ✓ аванс (возврат)
+            </text>
+          </g>
+        );
+      }
+      // Crumpled Chinese contract page with red seal & circled 定金 clause
+      return (
+        <g transform="translate(0 -10) rotate(-3)">
+          <rect
+            x="-106"
+            y="-196"
+            width="212"
+            height="204"
+            rx="8"
+            fill="#f5ecd6"
+            stroke="#2b2523"
+            strokeWidth="6"
+          />
+          <text
+            x="0"
+            y="-158"
+            textAnchor="middle"
+            fontFamily={HANZI_FONT}
+            fontSize="21.5"
+            fontWeight="850"
+            fill="#2b2523"
+          >
+            合同 · ДОГОВОР
+          </text>
+          <path
+            d="M-82 -136H82M-82 -118H56M-82 -44H74M-82 -26H44"
+            stroke="#8a7c66"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          {/* Highlighted 定金 trap box */}
+          <rect
+            x="-82"
+            y="-104"
+            width="164"
+            height="50"
+            rx="8"
+            fill="#f5d5ce"
+            stroke="#b83b2c"
+            strokeWidth="4"
+          />
+          <text
+            x="0"
+            y="-67"
+            textAnchor="middle"
+            fontFamily={HANZI_FONT}
+            fontSize="38"
+            fontWeight="900"
+            fill="#a3291c"
+          >
+            {text || "定金"}
+          </text>
+          {/* Red official Chinese round seal */}
+          <circle
+            cx="56"
+            cy="-28"
+            r="22"
+            fill="none"
+            stroke="#c0392b"
+            strokeWidth="4"
+            opacity=".8"
+          />
+          <circle
+            cx="56"
+            cy="-28"
+            r="14"
+            fill="none"
+            stroke="#c0392b"
+            strokeWidth="2"
+            opacity=".65"
+          />
+        </g>
+      );
+    }
     case "product":
       return image ? (
         <foreignObject x="-215" y="-430" width="430" height="430">
