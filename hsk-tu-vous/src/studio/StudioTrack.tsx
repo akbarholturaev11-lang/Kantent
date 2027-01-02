@@ -14,6 +14,7 @@ export type StudioPlan = {
   set: string;
   image: string | null;
   direction: string;
+  rendererRevision?: string;
   frames: number;
   stage?: Stage;
   props?: Record<string, PropSpec>;

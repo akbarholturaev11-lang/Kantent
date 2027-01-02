@@ -236,3 +236,6 @@ Worker v27 main’dan yangilandi; barcha 23 binding va sozlamalar nazorat xeshi 
 
 
 Birinchi insonli master mahalliy tiklandi: 16,419,681 bayt, H.264 1080×1920/30 fps, 1,625 video kadr; format/audio 54.208 s va video 54.166667 s. To‘liq decode va mavjud Instagram/TikTok paket tekshiruvlari o‘tdi. 32 ta haqiqiy MP4 kadrida inson qahramonlari va reaksiya/buyum planlari ko‘rildi. Oyoqning tinch holatida tizzalar ichkariga kesishgani aniqlanib, yakuniy deb qabul qilinmadi. Tinch turish proyeksiyasi tuzatilib, haqiqiy renderer kodining o‘zgarishi yangi vizual order/packetga olib kelishi uchun mustaqil serial manbasiga ko‘chma kod xeshi bog‘lanmoqda. Asl ovoz kaliti o‘zgarmaydi. Keyingi main server natijasi alohida qayd qilinadi; 2.4/3.4d ochiq.
+
+
+PR #181 main `e31f6741` ga CI `53255136249` bilan qo‘shildi. Keyingi renderni boshlashdan oldin kesh zanjiridagi ikkinchi bosqich ham tekshirildi: faqat lookup kalitini o‘zgartirish yetmaydi, renderer xeshi haqiqiy serializable plan ichida bo‘lishi kerak. Reja xeshi executor kodiga va master o‘qilganda saqlangan story’ga tekshiriladi. Regressiya haqiqiy `selectJob` natijasi va `direct` rejasida eski paketni yangi manbaga o‘tkazishni rad etadi, alohida remote digestni va avvalgi `e0710e87…` ovoz kalitini tekshiradi. Shu tuzatish main’ga chiqquncha ikkinchi to‘liq render yuborilmadi.

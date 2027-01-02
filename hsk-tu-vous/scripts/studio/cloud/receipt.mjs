@@ -31,6 +31,8 @@ export function verifyMaster(packet, receipt, bytes, job) {
         plan.language === story.language &&
         plan.id === story.id &&
         plan.scriptHash === story.scriptHash &&
+        (!story.rendererRevision ||
+          plan.rendererRevision === story.rendererRevision) &&
         hash(narration) === story.scriptHash &&
         plan.track.length === story.shots.length &&
         hash(plan.cast) === hash(story.cast),

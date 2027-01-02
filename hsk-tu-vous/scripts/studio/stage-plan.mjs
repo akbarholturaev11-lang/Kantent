@@ -222,6 +222,9 @@ export function direct(story, take, { camera = {} } = {}) {
   }
   return {
     direction,
+    ...(story.rendererRevision
+      ? { rendererRevision: story.rendererRevision }
+      : {}),
     language,
     id: story.id,
     canonicalSource: take.canonicalSource ?? null,

@@ -49,6 +49,7 @@ function fixture() {
     language: "ru",
     cast: job.story.cast,
     scriptHash: job.story.scriptHash,
+    rendererRevision: job.story.rendererRevision,
   };
   const video = Buffer.from("synthetic video fixture".repeat(600));
   const packet = Buffer.from(JSON.stringify({ plan: timeline }));

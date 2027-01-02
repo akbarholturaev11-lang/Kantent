@@ -87,6 +87,13 @@ async function render() {
     return;
   }
   const { plan, mix, asset } = JSON.parse(packet);
+  if (plan.rendererRevision) {
+    const { rendererRevision } = await import("../renderer-revision.mjs");
+    check(
+      plan.rendererRevision === rendererRevision(),
+      "renderer source changed",
+    );
+  }
   check(
     plan.fps === 30 &&
       plan.frames > 0 &&
