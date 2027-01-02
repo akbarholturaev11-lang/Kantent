@@ -98,10 +98,15 @@ export function HumanCast({
               side * (back ? 13 : 11) + step.x,
               168 - step.lift,
             ];
+            const walkingKnee = elbow(hip, ankle, 31, 31, side);
             const knee =
               a.seated > 0.5
                 ? ([side * 21, 144] as XY)
-                : elbow(hip, ankle, 31, 31, -side);
+                : ([
+                    side * 10.5 + (walkingKnee[0] - side * 10.5) * walking,
+                    (hip[1] + ankle[1]) / 2 +
+                      (walkingKnee[1] - (hip[1] + ankle[1]) / 2) * walking,
+                  ] as XY);
             return (
               <g key={side}>
                 <path

@@ -3,6 +3,7 @@
 import { weekOf } from "./cloud/keys.mjs";
 import { read, hash, check, norm } from "./base.mjs";
 import { SERIAL_CAST, SERIAL_ALIASES } from "./serial-cast.mjs";
+import { rendererRevision } from "./renderer-revision.mjs";
 
 const program = () => read("content/studio/professional-program.json");
 export const programId = (id) =>
@@ -170,6 +171,7 @@ export function professionalBrief(id) {
         .join(":");
     story.presentation = "professional-serial";
     story.characterRevision = hash(SERIAL_CAST);
+    story.rendererRevision = rendererRevision();
     story.cast = cast.map(person);
     story.shots = story.shots.map((s) => ({
       ...s,
